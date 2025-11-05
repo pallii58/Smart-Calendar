@@ -17,14 +17,15 @@ const AddEventForm = ({ onAddEvent }: AddEventFormProps) => {
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
-    if (title && date && time) {
-      onAddEvent({ title, date, time, priority, notes, links });
-      setTitle('');
-      setDate('');
-      setTime('');
-      setPriority(5);
-      setNotes('');
-      setLinks('');
+      if (title && date && time) {
+        const eventData: Omit<Event, 'id' | 'user_id'> = { title, date, time, priority, notes, links };
+        onAddEvent(eventData);
+        setTitle('');
+        setDate('');
+        setTime('');
+        setPriority(5);
+        setNotes('');
+        setLinks('');
     }
   };
 
