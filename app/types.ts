@@ -6,4 +6,5 @@ export interface Event {
   priority: number; // 1-10
   notes: string;
   links: string; // comma-separated or single link
+  user_id: string;
 }
