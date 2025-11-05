@@ -4,7 +4,7 @@ import { useState } from 'react';
 import { Event } from '../types';
 
 interface AddEventFormProps {
-  onAddEvent: (event: Omit<Event, 'id'>) => void;
+  onAddEvent: (event: Omit<Event, 'id' | 'user_id'>) => void;
 }
 
 const AddEventForm = ({ onAddEvent }: AddEventFormProps) => {
